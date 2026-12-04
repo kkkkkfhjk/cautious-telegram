@@ -1,5 +1,6 @@
 package com.cursedspirit;
 
+import com.cursedspirit.network.ModNetwork;
 import com.cursedspirit.registry.ModItems;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -14,10 +15,10 @@ public class CursedSpiritMod {
 
     public CursedSpiritMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-        
-        // 把我们的物品注册器挂载到游戏里
         ModItems.register(modEventBus);
         
+        // 初始化网络
+        ModNetwork.register();
         LOGGER.info("咒灵操术模组正在加载...");
     }
 }
