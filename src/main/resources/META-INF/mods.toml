@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="cursedspirit"
+version="1.0.0"
+displayName="咒灵操术 (Cursed Spirit Mod)"
+description='''一个基于咒术回战灵感的生物捕捉与存储模组。'''
+[[dependencies.cursedspirit]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.cursedspirit]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
