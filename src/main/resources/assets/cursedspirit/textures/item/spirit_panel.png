@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>像素爱心</title>
+<style>
+  body { background:#111; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+  canvas { image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="c" width="16" height="16"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+// 颜色
+const bgBox = '#102b24';
+const heart = '#e84452';
+const heartLight = '#ff8890';
+const corner = '#e6f7ee';
+
+// 像素图：16×16
+const px = [
+  "....WW....WW....",
+  "................",
+  "....RRRRRRRR....",
+  "...RRRRRRRRRR...",
+  "..RRRRRRRRRRRR..",
+  ".RRRRRRRRRRRRRR.",
+  ".RRRRRRRRRRRRRR.",
+  "..RRRRRRRRRRRR..",
+  "...RRRRRRRRRR...",
+  "....RRRRRRRR....",
+  "......RRRR......",
+  ".......RR.......",
+  "................",
+  "....WW....WW....",
+  "................",
+  "................"
+];
+
+px.forEach((row, y) => {
+  [...row].forEach((ch, x) => {
+    if(ch === '.') ctx.fillStyle = bgBox;
+    if(ch === 'R') ctx.fillStyle = heart;
+    if(ch === 'W') ctx.fillStyle = corner;
+    ctx.fillRect(x, y, 1, 1);
+  })
+})
+
+// 放大显示
+canvas.style.width = '400px';
+canvas.style.height = '400px';
+</script>
+</body>
+</html>
