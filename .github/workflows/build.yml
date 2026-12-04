@@ -10,22 +10,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Setup Forge MDK
+        run: |
+          curl -L -o mdk.zip "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.2.0/forge-1.20.1-47.2.0-mdk.zip"
+          unzip -q mdk.zip -d temp_mdk
+          cp -r temp_mdk/* .
+          cp -r temp_mdk/.[!.]* . 2>/dev/null || true
+          rm -rf mdk.zip temp_mdk
+          chmod +x gradlew
 
       - name: Build with Gradle
         run: ./gradlew build
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: Mod-Jar
           path: build/libs/*.jar
