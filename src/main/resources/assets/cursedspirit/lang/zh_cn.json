@@ -1,4 +1,7 @@
 {
     "item.cursedspirit.energy_ball": "能量球",
-    "item.cursedspirit.spirit_panel": "咒灵面板"
+    "item.cursedspirit.spirit_panel": "咒灵面板",
+    "key.cursedspirit.capture": "收服生物",
+    "key.cursedspirit.open_panel": "打开咒灵面板",
+    "screen.cursedspirit.panel": "咒灵面板"
 }
