@@ -19,11 +19,15 @@ public class CommonEvents {
 
     private static final String FOLLOW_KEY = "cursedspirit_follow";
 
-    /** 主人标记的生物不会把主人设为目标 */
+    /** 主人标记的生物不会把主人设为目标（1.20.1 用 LivingChangeTargetEvent 替代已移除的 LivingSetAttackTargetEvent） */
     @SubscribeEvent
-    public static void onSetAttackTarget(LivingSetAttackTargetEvent event) {
+    public static void onChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity mob = event.getEntity();
-        LivingEntity target = event.getTarget();
+        LivingEntity target = event.getNewAboutToBeSetTarget();
+        // 清空目标时 newTarget 为 null，直接放行
+        if (target == null) {
+            return;
+        }
         if (!(target instanceof Player player) || !mob.getPersistentData().hasUUID(SpiritPanelItemRef.OWNER_KEY)) {
             return;
         }
