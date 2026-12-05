@@ -40,7 +40,7 @@ public class CommonEvents {
     /** 潜行 + 右键自己的咒灵：切换 跟随 / 待命 */
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        if (event.getLevel().isClientSide || !event.getPlayer().isShiftKeyDown()) {
+        if (event.getLevel().isClientSide || !event.getEntity().isShiftKeyDown()) {
             return;
         }
         if (!(event.getTarget() instanceof LivingEntity living)) {
@@ -48,12 +48,12 @@ public class CommonEvents {
         }
         CompoundTag data = living.getPersistentData();
         if (!data.hasUUID(SpiritPanelItemRef.OWNER_KEY)
-                || !data.getUUID(SpiritPanelItemRef.OWNER_KEY).equals(event.getPlayer().getUUID())) {
+                || !data.getUUID(SpiritPanelItemRef.OWNER_KEY).equals(event.getEntity().getUUID())) {
             return;
         }
         boolean follow = !data.getBoolean(FOLLOW_KEY);
         data.putBoolean(FOLLOW_KEY, follow);
-        event.getPlayer().displayClientMessage(Component.literal(
+        event.getEntity().displayClientMessage(Component.literal(
                 living.getName().getString() + (follow ? " 开始跟随主人" : " 原地待命")), true);
         event.setCanceled(true);
     }
