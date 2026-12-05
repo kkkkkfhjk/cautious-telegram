@@ -23,7 +23,8 @@ public class CommonEvents {
     @SubscribeEvent
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity mob = event.getEntity();
-        LivingEntity target = event.getNewAboutToBeSetTarget();
+        // 1.20.1 取新目标的方法是 getNewTarget()，不是 getNewAboutToBeSetTarget()
+        LivingEntity target = event.getNewTarget();
         // 清空目标时 newTarget 为 null，直接放行
         if (target == null) {
             return;
