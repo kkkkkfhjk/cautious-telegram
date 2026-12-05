@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -258,7 +259,12 @@ public class SpiritPanelItem extends Item {
 
     /** 从存档 NBT 的 Attributes 列表读属性基础值（兼容模组生物自定义属性） */
     public static float getAttributeBase(CompoundTag data, Attribute attribute, float fallback) {
-        String id = BuiltInRegistries.ATTRIBUTES.getKey(attribute).toString();
+        // 注册表字段是单数 BuiltInRegistries.ATTRIBUTE，原代码误写成 ATTRIBUTES
+        ResourceLocation key = BuiltInRegistries.ATTRIBUTE.getKey(attribute);
+        if (key == null) {
+            return fallback;
+        }
+        String id = key.toString();
         ListTag attrs = data.getList("Attributes", 10);
         for (int i = 0; i < attrs.size(); i++) {
             CompoundTag attr = attrs.getCompound(i);
